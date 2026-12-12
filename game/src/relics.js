@@ -1,5 +1,5 @@
 export const RELIC_DEFS = {
-  brassCompass: ['Brass Compass','Begin battle with 1 Tide.'],
+  brassCompass: ['Brass Compass','Start with 1 Tide. Each light adds 1 Edge and 2 Block per turn.'],
   whetstone: ['Whetstone','Begin battle with 1 Edge.'],
   stormGlass: ['Storm Glass','Draw two more on the first turn.'],
   gullFeather: ['Gull Feather','Start a turn at full Tide for 1 extra energy.'],

@@ -1,7 +1,7 @@
 import { createRng, shuffleInPlace } from './rng.js'
 import { definition } from './cards.js'
 import { chooseNextIntent } from './intents.js'
-import { spawnEnemy } from './enemies.js'
+import { spawnEnemy, ENCOUNTERS } from './enemies.js'
 import { applyStatus, tickStatuses } from './statuses.js'
 import { addCard, drawCards, moveCard } from './deck-zones.js'
 import { resolveOps, strike } from './effects.js'
@@ -22,6 +22,9 @@ export function createCombat(run,encounterIds,seed) {
     log:[],events:[],outcome:null,resolved:0
   }
   if (c.relics.includes('whetstone')) c.player.statuses.edge = 1
+  const tier = Object.keys(ENCOUNTERS).find(k=>ENCOUNTERS[k].some(ids=>ids[0]===encounterIds[0]))
+  c.light = c.relics.includes('brassCompass') ? ({late:1,elite:2,boss:5}[tier] || 0) : 0
+  if (c.light) applyStatus(c.player,'edge',c.light)
   for (const e of c.enemies) chooseNextIntent(e,c)
   startPlayerTurn(c)
   return c
@@ -31,7 +34,7 @@ export function startPlayerTurn(c) {
   c.phase = 'player'
   c.turn++
   c.cardsPlayedThisTurn = 0
-  c.player.block = 0
+  c.player.block = c.light * 2
   c.energy = c.maxEnergy
   c.tide = Math.min(5,c.tide+1)
   drawCards(c,5)
