@@ -42,7 +42,7 @@ export function hud(g,r,v) {
   drawRouteStrip(g,r,v)
   const lit = v.hover==='deck'
   icon(g,'deck',1094,31,18,lit?s.gold:s.foam)
-  label(g,'Deck  '+r.deck.length,1173,31,20,lit?s.gold:s.white,sans,118)
+  label(g,'Decklist  '+r.deck.length,1173,31,19,lit?s.gold:s.white,sans,113)
   box(g,1232,19,26,26,5,s.panel,s.water)
   label(g,'D',1245,32,15,s.muted)
 }

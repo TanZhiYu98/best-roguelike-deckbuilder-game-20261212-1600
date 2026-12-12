@@ -105,7 +105,12 @@ export function drawCombatScreen(g,r,v) {
   pile(g,DISCARD_PILE_RECT,'Discard',c.zones.discard.length,v.hover==='discard')
   icon(g,'anchor',1135,603,15,s.muted)
   label(g,'Sunk '+c.zones.sunk.length,1204,604,18,v.hover==='sunk'?s.gold:s.muted)
-  button(g,END_TURN_RECT,v.busy?'Resolving':'End turn  E',v.hover==='end',true,v.busy)
+  button(g,END_TURN_RECT,v.busy?'Resolving':'',v.hover==='end',true,v.busy)
+  if (!v.busy) {
+    label(g,'End turn',1169,518,22,s.ink,serif,94)
+    box(g,1223,505,26,28,5,s.panel)
+    number(g,'E',1236,520,17,s.sun)
+  }
   drawHand(g,c,v,enemies,slots)
   drawEffects(g,v)
 }

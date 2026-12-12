@@ -19,7 +19,7 @@ export function bindInput(canvas,r,v,render) {
   function highlight(key) {
     if (key!==v.hover) v.hoverStart=v.clock
     v.hover=key
-    if (v.selected && key?.startsWith('enemy')) v.target=Number(key.slice(5))
+    if (v.target!=null && key?.startsWith('enemy')) v.target=Number(key.slice(5))
   }
   function clear() {
     v.selected=v.target=v.overlay=pointer=null
@@ -127,7 +127,10 @@ export function bindInput(canvas,r,v,render) {
         handCardRects(hand.length).forEach((p,i)=>{
           const uid=hand[i],key='card'+uid
           if (v.hover===key || v.selected===uid) { p.y-=22; p.h+=44 }
-          if (hand.length>5) p.w=Math.min(p.w,733/(hand.length-1))
+          if (hand.length>5 && i<hand.length-1) {
+            p.w=731/(hand.length-1)
+            p.x-=(172-p.w)/2
+          }
           add(key,p,()=>{ if (v.selected===uid && !v.target) play(); else select(uid) })
         })
         enemyRects(foes.length).forEach((p,i)=>add('enemy'+foes[i].uid,p,()=>{

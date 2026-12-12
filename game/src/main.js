@@ -4,6 +4,8 @@ import { bindInput } from './input.js'
 import { definition, cardRulesText } from './cards.js'
 import { aliveEnemies } from './combat.js'
 import { intentPreview } from './intents.js'
+import { stageShot, SHOT_NAMES } from './shots.js'
+import { turnEffects } from './fx.js'
 
 const canvas=document.getElementById('stage')
 const g=canvas.getContext('2d',{alpha:false})
@@ -12,10 +14,26 @@ let seed=query.get('seed')
 if (seed==null) {
   try { seed=localStorage.getItem('brinewake.seed') } catch {}
 }
-const run=createRun(Number(seed??1))
+const shot=query.get('shot')
+const seeded=Number(seed??1)
+const run=SHOT_NAMES.includes(shot)?stageShot(shot,seeded):createRun(seeded)
 const view={
   selected:null,target:null,hover:null,overlay:null,page:0,clock:0,hoverStart:-200,
   busy:false,effects:[],frozen:false,reduced:matchMedia('(prefers-reduced-motion: reduce)').matches
+}
+if (SHOT_NAMES.includes(shot)) {
+  view.frozen=true
+  view.clock=327
+  if (shot==='combat' && run.combat) {
+    const c=run.combat
+    const hold=c.zones.hand.find(uid=>c.cards[uid].defId==='undertowStrike')
+    if (hold) {
+      view.selected=hold
+      view.target=aliveEnemies(c).at(-1).uid
+      view.hover='card'+hold
+    }
+    view.effects=turnEffects(c,c.events,null,0,view.reduced)
+  }
 }
 
 function render() {
@@ -74,4 +92,5 @@ function frame(now) {
 }
 window.addEventListener('resize',resize)
 resize()
+if (view.frozen) window.__shotReady=true
 requestAnimationFrame(frame)

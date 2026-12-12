@@ -66,9 +66,10 @@ export function drawEffects(g,v) {
 }
 
 export function aim(g,from,to) {
-  const a=from.x,b=from.y-112,x=to.x-90,y=to.y+20
-  const bend=Math.min(x-135,a-22)
-  const curve='M'+a+' '+b+'Q'+bend+' '+(y+45)+' '+x+' '+y
+  const a=from.x,b=from.y-124,x=to.x-90,y=to.y+20
+  // Approach through the water between foes, below their nameplates.
+  const gap=x-74
+  const curve='M'+a+' '+b+'C'+(a+(gap-a)*.45)+' '+(b-18)+' '+(gap-24)+' 438 '+gap+' 363Q'+(gap+23)+' '+(y+10)+' '+x+' '+y
   path(g,curve,null,'#241e17bd',8)
   path(g,curve,null,s.gold,4)
   g.setLineDash([3,14])
@@ -78,5 +79,5 @@ export function aim(g,from,to) {
     glow(g,0,0,42,'#ffe3789d')
     path(g,'M15 0L-19 -13L-10 0L-19 13Z',s.gold,s.ink,3)
     star(g,0,0,5,s.white)
-  },Math.atan2(-45,x-bend))
+  },-.2)
 }

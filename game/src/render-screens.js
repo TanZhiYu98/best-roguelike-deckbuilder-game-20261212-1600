@@ -145,6 +145,8 @@ export function drawCollection(g,r,v) {
     button(g,{...backRect,x:306},'Previous',v.hover==='prev',false,!page)
     button(g,{...backRect,x:974},'Next',v.hover==='next',false,(page+1)*20>=list.length)
   }
+  label(g,'Sink leaves battle after play. Moored stays in hand. A Power lasts until the fight ends.',640,600,17,s.foam)
+  label(g,'Swell counts Tide without spending it. Ebb spends it all. Edge adds damage to each hit.',640,627,17,s.muted)
   button(g,backRect,'Back',v.hover==='back')
 }
 
@@ -154,6 +156,7 @@ function help(g,r,v) {
   if (key.startsWith('relic')) {
     const [name,desc]=RELIC_DEFS[r.relics[+key.slice(5)]]
     message=name+'  •  '+desc
+    if (key==='relic0' && r.combat) message='Light '+r.combat.light+'  •  '+desc
   }
   if (key==='tide') message='Gain 1 Tide each turn. Swell adds Tide to a card. Ebb spends it all.'
   if (key==='energy') message='Energy refills each turn. The amber coin shows a card’s cost.'
@@ -167,7 +170,7 @@ function help(g,r,v) {
   if (key==='hero') message='Edge adds damage per hit. Soaked takes 50% more. Brittle deals 25% less.'
   if (v.message && v.clock<v.expires) message=v.message
   if (message) {
-    const y=key.startsWith('relic')?100:392
+    const y=key.startsWith('relic')?100:302
     plaque(g,640,y,Math.min(904,message.length*10+60),43,s.night,s.brass)
     label(g,message,640,y,17,s.white,sans,Math.min(875,message.length*10+40))
   }

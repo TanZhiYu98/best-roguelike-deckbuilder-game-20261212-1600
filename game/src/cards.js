@@ -84,7 +84,7 @@ export function cardRulesText(def, ctx) {
     const hit = () => ctx ? computeAttackDamage(ctx.player,ctx.target ?? {statuses:{}},n) : n
     switch (e.op) {
       case 'damage':
-        if (e.swell) return ctx ? 'Swell • Deal '+hit()+'.' : 'Swell • Deal '+n+' + Tide.'
+        if (e.swell) return ctx ? 'Swell • Deal '+hit()+'. +1 per Tide.' : 'Swell • Deal '+n+' + Tide.'
         return 'Deal '+hit()+(e.hits > 1 ? ' × '+e.hits : '')+'.'
       case 'damageAll': return 'Deal '+hit()+' to all foes.'
       case 'block': return (e.swell ? 'Swell • ' : '')+'Gain '+n+(e.swell && !ctx ? ' + Tide' : '')+' Block.'

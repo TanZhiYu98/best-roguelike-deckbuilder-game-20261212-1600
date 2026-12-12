@@ -140,7 +140,13 @@ export function drawCard(g,d,rect,ctx,focus=0,disabled=false) {
     plaque(g,0,17,138,25,s.panel,frame,9,1.6)
     label(g,d.type[0].toUpperCase()+d.type.slice(1),0,16,14,color,sans,85)
     for (const sign of [-1,1]) star(g,sign*51,17,4,frame)
-    const {lines,size}=ruleLines(g,cardRulesText(d,ctx))
+    const text=cardRulesText(d,ctx)
+    const split=text.replace(/\. (Draw|\+1 per Tide|Apply|Double)/g,'.\n$1').split('\n')
+    let {lines,size}=ruleLines(g,text)
+    if (split.length===2 && split.every(line=>line.length<=17)) {
+      lines=split
+      size=16
+    }
     lines.forEach((text,i)=>{
       const tone = /Swell|Ebb/.test(text) ? '#4b3993' : /Soaked|Brittle|Edge/.test(text)?'#924124':s.text
       label(g,text,0,(ctx?65:59)+(i-(lines.length-1)/2)*(size+1),size,tone,sans,152)
