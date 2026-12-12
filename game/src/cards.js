@@ -26,8 +26,9 @@ function card(id,name,cost,type,rarity,aiScore,ops,options={}) {
   const target = type === 'attack' ? 'enemy' : 'self'
   const normal = {id,name,cost,type,rarity,aiScore,ops,target,...options}
   CARD_DEFS[id] = normal
-  const plus = {...normal,name:name+'+',ops:ops.map(upgradeEffect)}
+  const plus = {...normal,name:name+'+'}
   if (['springTide','maelstromHeart','floodTheHold'].includes(id)) plus.cost--
+  else plus.ops = ops.map(upgradeEffect)
   if (id === 'highWater') plus.ops = [tide(3),draw(1)]
   if (id === 'bottledLightning') plus.ops.pop()
   improved[id] = type === 'status' ? normal : plus

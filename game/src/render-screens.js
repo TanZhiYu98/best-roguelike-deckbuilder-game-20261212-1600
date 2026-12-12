@@ -39,8 +39,13 @@ function title(g,r,v) {
   label(g,'1–0   Select card        ← →   Aim        Enter   Play        E   End turn        M   Map        D   Deck        F   Fullscreen',640,686,16,s.white)
 }
 
+function keywordLine(g,y) {
+  label(g,'Sink leaves battle after play. Moored stays in hand. A Power lasts until the fight ends.',640,y,17,s.foam)
+}
+
 function reward(g,r,v) {
-  heading(g,r.reward.relic?'Elite defeated':'Reef cleared',108,43)
+  const elite=nodeAt(r.chart,r.position).type==='elite'
+  heading(g,elite?'Elite defeated':'Reef cleared',108,43)
   const trinket=r.reward.relic
   const x=trinket?337:488
   icon(g,'pearl',x-24,157,15)
@@ -58,6 +63,7 @@ function reward(g,r,v) {
   label(g,'Deck  '+n+' cards',640,565,22,s.sun,serif)
   label(g,'Chance to open with a specific card      5/'+n+'   →   5/'+(n+1),640,601,18,s.muted)
   button(g,SKIP_RECT,'Skip   S',v.hover==='skip')
+  keywordLine(g,700)
 }
 
 function shop(g,r,v) {
@@ -145,7 +151,7 @@ export function drawCollection(g,r,v) {
     button(g,{...backRect,x:306},'Previous',v.hover==='prev',false,!page)
     button(g,{...backRect,x:974},'Next',v.hover==='next',false,(page+1)*20>=list.length)
   }
-  label(g,'Sink leaves battle after play. Moored stays in hand. A Power lasts until the fight ends.',640,600,17,s.foam)
+  keywordLine(g,600)
   label(g,'Swell counts Tide without spending it. Ebb spends it all. Edge adds damage to each hit.',640,627,17,s.muted)
   button(g,backRect,'Back',v.hover==='back')
 }

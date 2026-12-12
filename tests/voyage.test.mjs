@@ -4,7 +4,7 @@ import { readFileSync } from 'node:fs'
 import { stageShot } from '../game/src/shots.js'
 import { dispatch, legalActions, hashRunState, createRun } from '../game/src/run.js'
 import { greedyPolicy, autoplayUntil } from '../game/src/autoplay.js'
-import { definition } from '../game/src/cards.js'
+import { definition, upgradeCard } from '../game/src/cards.js'
 import { checkZones } from '../game/src/deck-zones.js'
 import { playCard, endPlayerTurn } from '../game/src/combat.js'
 import { battle } from './battle.mjs'
@@ -22,6 +22,22 @@ test('Swell keeps Tide and Ebb consumes the whole gauge', () => {
   assert.equal(c.tide,0)
   assert.equal(enemy.maxHp-enemy.hp,25)
   checkZones(c)
+})
+
+test('Flood the Hold+ is free and draws exactly one card per Tide spent', () => {
+  for (let tide=0; tide<=5; tide++) {
+    const c=battle(Array(15).fill('floodTheHold').join(' '))
+    const uid=c.zones.hand[0]
+    upgradeCard(c.cards[uid])
+    c.tide=tide
+    c.energy=0
+    const remaining=c.zones.deck.length
+    assert.ok(playCard(c,uid).ok)
+    assert.equal(remaining-c.zones.deck.length,tide)
+    assert.equal(c.energy,Math.floor(tide/2))
+    assert.equal(c.tide,0)
+    checkZones(c)
+  }
 })
 
 test('Salt Jar adds duration once, Edge benefits every hit of the volley', () => {
@@ -106,4 +122,8 @@ test('all four screenshots are reproducible decisions in ongoing voyages', () =>
   assert.equal(new Set(reward.reward.cards).size,3)
   assert.equal(boss.combat.enemies[0].intent.dmg,22)
   assert.equal(boss.floor,8)
+  const fight=boss.combat, target=fight.enemies[0].uid
+  assert.ok(fight.events.some(e=>e.kind==='damage' && e.targetUid===target && e.amount>0))
+  assert.ok(fight.zones.hand.every(uid=>fight.cards[uid].defId!=='brine'))
+  assert.ok(legalActions(boss).some(a=>a.targetUid===target && fight.cards[a.uid].defId==='stormSurge'))
 })

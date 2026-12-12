@@ -23,10 +23,14 @@ const qualifies={
       options.some(d=>d.rarity==='rare') && options.some(d=>d.id==='lighthouseBeam' || d.id==='maelstromHeart')
   },
   boss:r=>{
-    if (!r.combat || r.hp<30 || r.combat.enemies[0].intent.label!=='Crushing Fathom') return false
-    const hand=r.combat.zones.hand.map(uid=>r.combat.cards[uid].defId)
-    return hand.length===5 && hand.includes('brine') && new Set(hand).size===4 &&
-      hand.some(id=>CARD_DEFS[id].rarity==='rare') && r.relics.length>=2
+    const c=r.combat
+    if (!c || r.hp>30 || c.tide<3 || c.player.block>10 || c.player.statuses.edge>5) return false
+    const boss=c.enemies[0]
+    const hand=c.zones.hand.map(uid=>c.cards[uid].defId)
+    return boss.intent.label==='Crushing Fathom' && boss.statuses.soaked &&
+      c.events.some(e=>e.kind==='damage' && e.targetUid===boss.uid && e.amount>0) &&
+      hand[0]==='stormSurge' && hand.includes('brace') && new Set(hand).size>=4 &&
+      hand.every(id=>CARD_DEFS[id].cost!=null && CARD_DEFS[id].cost<=c.energy)
   }
 }
 for (const name of SHOT_NAMES) {

@@ -24,9 +24,10 @@ const view={
 if (SHOT_NAMES.includes(shot)) {
   view.frozen=true
   view.clock=327
-  if (shot==='combat' && run.combat) {
+  if (run.combat && (shot==='combat' || shot==='boss')) {
     const c=run.combat
-    const hold=c.zones.hand.find(uid=>c.cards[uid].defId==='undertowStrike')
+    const attack=shot==='boss'?'stormSurge':'undertowStrike'
+    const hold=c.zones.hand.find(uid=>c.cards[uid].defId===attack)
     if (hold) {
       view.selected=hold
       view.target=aliveEnemies(c).at(-1).uid

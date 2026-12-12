@@ -39,7 +39,7 @@ Press **F** to toggle fullscreen. A new voyage advances the seed by one. Use [vo
 | [Combat](screenshots/1-combat.jpg) | [Spend the last energy](http://127.0.0.1:8080/?shot=combat&seed=339) |
 | [Sea chart](screenshots/2-map.jpg) | [Trade or fight](http://127.0.0.1:8080/?shot=map&seed=892) |
 | [Draft](screenshots/3-reward.jpg) | [Choose a card](http://127.0.0.1:8080/?shot=reward&seed=76) |
-| [Maelstrom](screenshots/4-boss.jpg) | [Survive Crushing Fathom](http://127.0.0.1:8080/?shot=boss&seed=63) |
+| [Maelstrom](screenshots/4-boss.jpg) | [Aim Storm Surge before Crushing Fathom](http://127.0.0.1:8080/?shot=boss&seed=847) |
 
 Run the following from the repository root with Node 22.23.4.
 
