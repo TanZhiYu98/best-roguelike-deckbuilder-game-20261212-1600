@@ -194,4 +194,3 @@ export function drawEnemy(g,id,x,y,k) {
     wake(g,0,0,boss?1.22:id.startsWith('brineImp')?.74:.92)
   })
 }
-
